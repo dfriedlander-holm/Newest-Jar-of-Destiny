@@ -29,9 +29,7 @@ function App() {
 
   // Save data to localStorage whenever participants change
   useEffect(() => {
-    if (participants.length > 0) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(participants));
-    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(participants));
   }, [participants]);
 
   // Calculate current weight based on last selection time
@@ -56,7 +54,7 @@ function App() {
     if (newName.trim() === '') return;
 
     const newParticipant = {
-      id: Date.now(),
+      id: crypto.randomUUID(),
       name: newName.trim(),
       lastSelected: null,
       selectionHistory: [],
